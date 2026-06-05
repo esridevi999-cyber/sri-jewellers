@@ -1084,6 +1084,25 @@ loadImagesFromSupabase();
 
 // ── EMAILJS ──
 emailjs.init('3PkfTdSSfeirPed9g');
+async function saveEnquiryToSupabase(name, email, phone, msg) {
+  try {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/enquiries`, {
+      method: 'POST',
+      headers: {
+        'apikey': SUPABASE_ANON_KEY,
+        'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
+        'Content-Type': 'application/json',
+        'Prefer': 'return=minimal'
+      },
+      body: JSON.stringify({ name, email, phone, message: msg })
+    });
+    if (!res.ok) throw new Error('Supabase save failed: ' + res.status);
+    console.log('Enquiry saved to Supabase ✓');
+  } catch(e) {
+    console.error('Supabase save error:', e);
+  }
+}
+
 function sendContactEmail(){
   const name=document.getElementById('cf-name').value;
   const email=document.getElementById('cf-email').value;
@@ -1091,8 +1110,17 @@ function sendContactEmail(){
   const msg=document.getElementById('cf-msg').value;
   if(!name||!email||!msg){showToast('Please fill in name, email and message.');return;}
   showToast('Sending message...');
+  // Save to Supabase in parallel
+  saveEnquiryToSupabase(name, email, phone, msg);
+  // Send via EmailJS
   emailjs.send(EMAILJS_SERVICE,EMAILJS_TEMPLATE,{from_name:name,reply_to:email,phone:phone,message:msg})
-    .then(()=>{showToast('✓ Message sent! We will reply within 24 hours.');document.getElementById('cf-name').value='';document.getElementById('cf-email').value='';document.getElementById('cf-phone').value='';document.getElementById('cf-msg').value='';})
+    .then(()=>{
+      showToast('✓ Message sent! We will reply within 24 hours.');
+      document.getElementById('cf-name').value='';
+      document.getElementById('cf-email').value='';
+      document.getElementById('cf-phone').value='';
+      document.getElementById('cf-msg').value='';
+    })
     .catch(()=>showToast('Error sending message. Please call us directly.'));
 }
 
