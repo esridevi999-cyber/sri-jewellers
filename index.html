@@ -786,9 +786,9 @@ input[type=file]{display:none;}
 const SUPABASE_URL = 'https://pcbvqxgtqqsnkbmifcyb.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBjYnZxeGd0cXFzbmtibWlmY3liIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk4NjczMzAsImV4cCI6MjA5NTQ0MzMzMH0.GoC7XZ_KI2pRzHFGD62014gq-gK6D6sx66xaaGknBjU';
 const BUCKET = 'sri-jewellers';
-const EMAILJS_SERVICE = 'service_z6157mx';
+const EMAILJS_SERVICE = 'service_10mu93r';
 const EMAILJS_TEMPLATE = 'template_klkdfvi';
-const EMAILJS_KEY = 'O0cYefEhpH8r-t8kD';
+const EMAILJS_KEY = '3PkfTdSSfeirPed9g';
 const RZP_KEY = 'rzp_test_PLACEHOLDER';
 const UPLOAD_PWD_HASH = '6c569f0c56f6b0d2cd7fe2a21fd47af3a56a89db34afbb9a0a7e3e3c3c3a1234';
 
@@ -1083,7 +1083,7 @@ async function loadImagesFromSupabase(){
 loadImagesFromSupabase();
 
 // ── EMAILJS ──
-emailjs.init(EMAILJS_KEY);
+emailjs.init('3PkfTdSSfeirPed9g');
 function sendContactEmail(){
   const name=document.getElementById('cf-name').value;
   const email=document.getElementById('cf-email').value;
